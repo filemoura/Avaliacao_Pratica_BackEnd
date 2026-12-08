@@ -1,0 +1,126 @@
+
+### 10a - Cadastrar usuario comum
+POST http://127.0.0.1:5000/cadastro
+Content-Type: application/json
+
+{
+    "nome": "Usuario Comum",
+    "email": "usuario.teste@email.com",
+    "senha": "123456"
+}
+
+### 10b - Login usuario comum
+# @name loginUser
+POST http://127.0.0.1:5000/login
+Content-Type: application/json
+
+{
+    "email": "usuario.teste@email.com",
+    "senha": "123456"
+}
+
+### 10c - Login administrador
+# @name loginAdmin
+POST http://127.0.0.1:5000/login
+Content-Type: application/json
+
+{
+    "email": "miguel@gmail.com",
+    "senha": "12345"
+}
+
+### TOKENS
+@tokenUser = {{loginUser.response.body.token}}
+@tokenAdmin = {{loginAdmin.response.body.token}} = 
+### CADASTRAR AUTOR
+POST http://127.0.0.1:5000/autores
+Content-Type: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+{
+    "nome": "Machado de Assis",
+    "nacionalidade": "Brasileira"
+}
+### 2 - Consultar todos os autores
+GET http://127.0.0.1:5000/autores
+Authorization: Bearer {{tokenUser}}
+
+### 3 - Consultar autor pelo ID
+GET http://127.0.0.1:5000/autores/1
+Authorization: Bearer {{tokenUser}}
+
+### 4 - Atualizar autor
+PUT http://127.0.0.1:5000/autores/1
+Content-Type: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+{
+    "nome": "Machado de Assis",
+    "nacionalidade": "Brasil"
+}
+
+### 5a - Cadastrar autor extra
+POST http://127.0.0.1:5000/autores
+Content-Type: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+{
+    "nome": "Autor Teste",
+    "nacionalidade": "Teste"
+}
+
+### 5b - Excluir autor extra
+DELETE http://127.0.0.1:5000/autores/2
+Authorization: Bearer {{tokenAdmin}}
+
+### 12 - Perfil com token válido
+GET http://127.0.0.1:5000/perfil
+Authorization: Bearer {{tokenUser}}
+
+### 13 - Perfil sem token (401)
+GET http://127.0.0.1:5000/perfil
+
+### 14 - Cadastrar livro como usuario comum (403)
+POST http://127.0.0.1:5000/livros
+Content-Type: application/json
+Authorization: Bearer {{tokenUser}}
+
+{
+    "titulo": "Dom Casmurro",
+    "ano": 1899,
+    "autor_id": 1
+}
+
+### 6 - Cadastrar livro como administrador
+POST http://127.0.0.1:5000/livros
+Content-Type: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+{
+    "titulo": "Dom Casmurro",
+    "ano": 1899,
+    "autor_id": 1
+}
+
+### 7 - Consultar livros com autores
+GET http://127.0.0.1:5000/livros
+Authorization: Bearer {{tokenUser}}
+
+### 8 - Atualizar livro
+PUT http://127.0.0.1:5000/livros/1
+Content-Type: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+{
+    "titulo": "Dom Casmurro - Edicao Revisada",
+    "ano": 1900,
+    "autor_id": 1
+}
+
+### 9 - Excluir livro
+DELETE http://127.0.0.1:5000/livros/1
+Authorization: Bearer {{tokenAdmin}}
+
+### 16 - Consultar registro inexistente (404)
+GET http://127.0.0.1:5000/autores/999
+Authorization: Bearer {{tokenUser}}
